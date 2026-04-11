@@ -1,9 +1,24 @@
 <!DOCTYPE HTML>
 <html lang="zh-CN">
 <head>
+    {%- assign learn_desc = page.description | default: "《了凡四训》自主学习模式：逐模块精读、大纲要点与互动测试，帮助你真正读懂命由我作、福自己求。" -%}
+    {%- assign learn_title = page.title | append: " · 了凡四训" -%}
+    {%- capture canonical_url -%}{{ site.url }}{{ page.url }}{%- endcapture -%}
+    <meta name="description" content="{{ learn_desc | strip_newlines | escape }}">
     {%- include head.html -%}
+    <title>{{ learn_title }}</title>
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ learn_title | escape }}">
+    <meta property="og:description" content="{{ learn_desc | strip_newlines | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ learn_title | escape }}">
+    <meta name="twitter:description" content="{{ learn_desc | strip_newlines | escape }}">
     <link rel="stylesheet" href="{{ '/assets/css/learn-mode.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <title>{{ page.title }} - 自主学习模式</title>
     <style>
         /* 关键内联样式 - 确保页面正确显示 */
         .summary-overlay { display: none !important; }
@@ -14,6 +29,21 @@
         .btn { padding: 0.875rem 1.75rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
         .btn-primary { background: #1f2937; color: #fff; border: 2px solid #1f2937; }
         .btn-outline { background: #fff; color: #374151; border: 2px solid #d1d5db; }
+        .btn:focus-visible,
+        .theme-toggle:focus-visible,
+        .btn-close:focus-visible,
+        .quiz-option:focus-visible,
+        .switch-link:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        .sr-only {
+            position: absolute !important;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0);
+            white-space: nowrap; border: 0;
+        }
     </style>
 </head>
 <body>
@@ -30,27 +60,27 @@
 
             <div class="body-inner">
                 <!-- 主题切换按钮 -->
-                <button class="theme-toggle" id="theme-toggle">
-                    <span id="theme-icon">🌙</span>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换到暗色模式">
+                    <span id="theme-icon" aria-hidden="true">🌙</span>
                     <span id="theme-text">暗色模式</span>
                 </button>
 
-                <div class="learn-container" id="learn-app" data-ready="false">
-                    
+                <main class="learn-container" id="learn-app" data-ready="false">
+
                     <!-- 进度条 -->
-                    <div class="progress-wrapper" id="progress-wrapper">
-                        <div class="progress-bar">
+                    <div class="progress-wrapper" id="progress-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="学习进度">
+                        <div class="progress-bar" aria-hidden="true">
                             <div class="progress-fill" id="progress-fill"></div>
                         </div>
                         <div class="progress-text" id="progress-text">0/6 模块</div>
                     </div>
 
                     <!-- 模块视图 -->
-                    <div class="module-view" id="module-view">
+                    <section class="module-view" id="module-view" aria-labelledby="module-title">
                         <header class="module-header" id="module-header">
                             <div class="module-title-wrapper">
                                 <h2 class="module-title" id="module-title"></h2>
-                                <span class="module-indicator" id="module-indicator"></span>
+                                <span class="module-indicator" id="module-indicator" aria-hidden="true"></span>
                             </div>
                         </header>
 
@@ -59,25 +89,25 @@
                         </article>
 
                         <footer class="module-actions">
-                            <button class="btn btn-outline" id="btn-prev">
+                            <button class="btn btn-outline" id="btn-prev" type="button">
                                 ← 回到上一模块
                             </button>
-                            <button class="btn btn-outline" id="btn-summary">
+                            <button class="btn btn-outline" id="btn-summary" type="button" aria-haspopup="dialog" aria-controls="summary-overlay">
                                 查看本模块大纲
                             </button>
-                            <button class="btn btn-primary" id="btn-next">
+                            <button class="btn btn-primary" id="btn-next" type="button">
                                 我已理解，进入下一模块 →
                             </button>
                         </footer>
-                    </div>
+                    </section>
 
                     <!-- 大纲弹窗 -->
-                    <div class="summary-overlay" id="summary-overlay">
+                    <div class="summary-overlay" id="summary-overlay" role="dialog" aria-modal="true" aria-labelledby="summary-title" aria-hidden="true">
                         <div class="summary-card">
                             <div class="summary-header">
                                 <h3 id="summary-title">本模块要点总结</h3>
-                                <button class="btn-close" id="btn-close-summary">
-                                    <i class="fa fa-times"></i>
+                                <button class="btn-close" id="btn-close-summary" type="button" aria-label="关闭大纲">
+                                    <i class="fa fa-times" aria-hidden="true"></i>
                                 </button>
                             </div>
                             <div class="summary-body">
@@ -91,9 +121,9 @@
                     </div>
 
                     <!-- 测试视图 -->
-                    <div class="quiz-view hidden" id="quiz-view">
+                    <section class="quiz-view hidden" id="quiz-view" aria-labelledby="quiz-heading">
                         <div class="quiz-header">
-                            <h2>学习测试</h2>
+                            <h2 id="quiz-heading">学习测试</h2>
                             <p class="quiz-subtitle">检验你对《立命之学》的理解深度</p>
                         </div>
 
@@ -104,19 +134,19 @@
                         <div class="quiz-question-card" id="quiz-card">
                             <div class="quiz-question" id="quiz-question"></div>
                             <div class="quiz-options" id="quiz-options"></div>
-                            <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+                            <div class="quiz-feedback hidden" id="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
                             <div class="quiz-actions">
-                                <button class="btn btn-primary" id="btn-submit-answer">提交答案</button>
-                                <button class="btn btn-primary hidden" id="btn-next-question">下一题</button>
+                                <button class="btn btn-primary" id="btn-submit-answer" type="button">提交答案</button>
+                                <button class="btn btn-primary hidden" id="btn-next-question" type="button">下一题</button>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
                     <!-- 完成页面 -->
-                    <div class="complete-view hidden" id="complete-view">
+                    <section class="complete-view hidden" id="complete-view" aria-labelledby="complete-heading">
                         <div class="complete-card">
-                            <div class="complete-icon">✓</div>
-                            <h2>恭喜完成《立命之学》</h2>
+                            <div class="complete-icon" aria-hidden="true">✓</div>
+                            <h2 id="complete-heading">恭喜完成《立命之学》</h2>
                             <p class="complete-summary">本章核心：命由我作，福自己求</p>
                             <div class="complete-stats">
                                 <div class="stat-item">
@@ -125,7 +155,7 @@
                                 </div>
                             </div>
                             <div class="complete-actions">
-                                <button class="btn btn-outline" id="btn-review-modules">
+                                <button class="btn btn-outline" id="btn-review-modules" type="button">
                                     重新学习某一模块
                                 </button>
                                 <a href="{{ page.originalPath }}" class="btn btn-primary">
@@ -133,14 +163,14 @@
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
-                </div>
+                </main>
 
                 <!-- 返回原文入口 -->
                 <div class="mode-switcher">
                     <a href="{{ page.originalPath }}" class="switch-link">
-                        <i class="fa fa-book"></i> 切换到完整阅读模式
+                        <i class="fa fa-book" aria-hidden="true"></i> 切换到完整阅读模式
                     </a>
                 </div>
             </div>
@@ -152,7 +182,7 @@
         window.LESSON_DATA = {{ site.data.lessons[page.lessonId] | jsonify }};
         window.LESSON_CONTENT = {{ page.content | jsonify }};
     </script>
-    <script src="{{ '/assets/js/learn-mode.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/learn-mode/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script>
         // 检测 learn-mode.css 是否正确加载（防止 PJAX 导航问题）
         (function() {

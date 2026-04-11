@@ -1,42 +1,44 @@
 (function () {
+  var openAt = 0;
+
   function closeAll() {
-    document.querySelectorAll(".anno-pop.is-open").forEach(el => {
+    document.querySelectorAll(".anno-pop.is-open").forEach(function (el) {
       el.classList.remove("is-open");
       el.classList.remove("bottom-popup");
     });
-    document.querySelectorAll(".anno-trigger[aria-expanded='true']").forEach(btn => {
+    document.querySelectorAll(".anno-trigger[aria-expanded='true']").forEach(function (btn) {
       btn.setAttribute("aria-expanded", "false");
     });
   }
 
-  function positionPopover(btn, pop) {
-    // 所有设备统一使用底部弹窗
-    pop.classList.add("is-open");
-    pop.classList.add("bottom-popup");
+  function closeOnScroll() {
+    if (Date.now() - openAt < 600) return;
+    closeAll();
+  }
+
+  function openPopover(btn) {
+    var id = btn.getAttribute("data-anno");
+    var pop = document.getElementById(id);
+    if (!pop) return;
+    var wasOpen = pop.classList.contains("is-open");
+    closeAll();
+    if (!wasOpen) {
+      btn.setAttribute("aria-expanded", "true");
+      pop.classList.add("is-open");
+      pop.classList.add("bottom-popup");
+      openAt = Date.now();
+    }
   }
 
   document.addEventListener("click", function (e) {
-    const btn = e.target.closest(".anno-trigger");
-    const popClicked = e.target.closest(".anno-pop");
-
-    if (!btn && popClicked) return;
-
+    var btn = e.target.closest && e.target.closest(".anno-trigger");
     if (btn) {
-      const id = btn.getAttribute("data-anno");
-      const pop = document.getElementById(id);
-      if (!pop) return;
-
-      const isOpen = pop.classList.contains("is-open");
-
-      closeAll();
-
-      if (!isOpen) {
-        btn.setAttribute("aria-expanded", "true");
-        positionPopover(btn, pop);
-      }
+      e.preventDefault();
+      e.stopPropagation();
+      openPopover(btn);
       return;
     }
-
+    if (e.target.closest && e.target.closest(".anno-pop")) return;
     closeAll();
   });
 
@@ -44,6 +46,27 @@
     if (e.key === "Escape") closeAll();
   });
 
-  window.addEventListener("scroll", closeAll, { passive: true });
+  var boundScrollers = new WeakSet();
+  function bindScrollListeners() {
+    var bodyInner = document.querySelector(".body-inner");
+    if (bodyInner && !boundScrollers.has(bodyInner)) {
+      bodyInner.addEventListener("scroll", closeOnScroll, { passive: true });
+      boundScrollers.add(bodyInner);
+    }
+  }
+  window.addEventListener("scroll", closeOnScroll, { passive: true });
   window.addEventListener("resize", closeAll);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindScrollListeners);
+  } else {
+    bindScrollListeners();
+  }
+
+  if (window.gitbook && window.gitbook.events && typeof window.gitbook.events.on === "function") {
+    window.gitbook.events.on("page.change", function () {
+      closeAll();
+      bindScrollListeners();
+    });
+  }
 })();

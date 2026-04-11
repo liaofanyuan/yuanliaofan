@@ -47,7 +47,7 @@ gem install bundler
 
 ```bash
 # 1. 进入项目目录
-cd /Users/mac/code/web/liaofan/yuanliaofan
+cd ~/path/to/yuanliaofan
 
 # 2. 安装依赖
 bundle install

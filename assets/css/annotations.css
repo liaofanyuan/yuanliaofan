@@ -5,30 +5,57 @@
   justify-content: center;
   margin-left: 0.3em;
   margin-right: 0.1em;
-  padding: 0.15em 0.35em;
+  padding: 0.35em 0.55em;
+  min-width: 2em;
+  min-height: 1.8em;
   border: none;
-  background: rgba(59, 130, 246, 0.1);
-  border-radius: 4px;
+  background: rgba(59, 130, 246, 0.12);
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 1.1em;
+  font-size: 1.05em;
   line-height: 1;
-  opacity: 0.85;
-  transition: all 0.2s ease;
+  opacity: 0.9;
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
   vertical-align: middle;
+  -webkit-tap-highlight-color: rgba(59, 130, 246, 0.25);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  z-index: 1;
 }
 
 .anno-trigger:hover,
-.anno-trigger:focus-visible {
+.anno-trigger:focus-visible,
+.anno-trigger:active {
   opacity: 1;
   outline: none;
-  background: rgba(59, 130, 246, 0.2);
-  transform: scale(1.1);
+  background: rgba(59, 130, 246, 0.22);
+  transform: scale(1.08);
+}
+
+.anno-trigger:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+}
+
+/* 手机端加大触摸目标至 iOS 推荐的 44×44pt */
+@media (max-width: 768px) {
+  .anno-trigger {
+    padding: 0.6em 0.75em;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.15em;
+  }
 }
 
 /* 弹出的译文气泡（默认隐藏） */
 .anno-pop {
-  position: absolute;
-  z-index: 9999;
+  display: none;
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  z-index: 10000;
   max-width: min(520px, 90vw);
   padding: 16px 20px;
   border-radius: 10px;
@@ -38,7 +65,6 @@
   box-shadow: 0 8px 32px rgba(0,0,0,0.2);
   font-size: 1em;
   line-height: 1.8;
-  display: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
