@@ -1,0 +1,23 @@
+<details class="book-nav" id="book-nav">
+  <summary><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h10" stroke="currentColor" stroke-width="1.4"/></svg>目录</summary>
+  <nav aria-label="原文章节">
+    {% for item in site.data.chapters %}
+      <a class="part" href="{% if page.chapter %}{{ '/original/' | relative_url }}{% endif %}#chapter-{{ forloop.index }}"{% if page.chapter == forloop.index %} aria-current="location"{% endif %}>
+        <span>{{ '一二三四' | slice: forloop.index0 }}</span>{{ item.title }}
+      </a>
+    {% endfor %}
+    {% unless page.chapter %}
+    <div class="bookmark" hidden>
+      <a id="saved-place" hidden><span>回到书签</span><small></small></a>
+      <button type="button" id="mark-place">记住读到的段落</button>
+      <span role="status"></span>
+    </div>
+    {% endunless %}
+    {% include ink-switch.html %}
+    <div class="book-exits">
+      <a href="#top">{% if page.chapter %}篇首{% else %}卷首{% endif %} ↑</a>
+      <a href="{{ '/' | relative_url }}">首页</a>
+    </div>
+  </nav>
+</details>
+<script defer src="{{ '/assets/js/original.js' | relative_url }}"></script>

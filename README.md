@@ -1,27 +1,20 @@
----
-layout: home
-title: 了凡四训
-permalink: /
----
+# 了凡四训
 
-## 阅读模式
+首页提供「读原文」与「跟着读」两个入口。`/original/` 连排四篇，`/lesson1.html` 至 `/lesson4.html` 保留单篇原文。原文左上角的目录可跳转到四篇、卷首或首页。手机向上回滚或轻点正文可唤回目录。通读页支持一个本机段落书签。保留段落顺序和课号可避免书签失效。旧的学习地址转到各篇第一课。
 
-### [立命之学](./lesson1.html)
-命由我作，福自己求
+`_reading/01.md` 至 `42.md` 按顺序存放原文和讲解。原文只取自 passages，focus 必须逐字出现在本课中。question 引入这一课，words 和 craft 帮助读者理解原句与行文，response 回答开头的问题，meaning 和 reason 用于延伸思考。请保留课号和已有链接。
 
-**💡 <a href="./learn/lesson1.html" data-turbolinks="false" data-pjax="false">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
+用 Ruby 3.3 和 Bundler 运行以下命令。
 
-### [改过之法](./lesson2.html)
-古之圣贤，与我同为丈夫，彼何以百世可师？我何以一身瓦裂？
+```sh
+bundle install
+bundle exec jekyll build
+bundle exec ruby test/reading.rb
+bundle exec jekyll serve
+```
 
-**💡 <a href="./learn/lesson2.html" data-turbolinks="false" data-pjax="false">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
+## 电子书与墨水屏
 
-### [积善之方](./lesson3.html)
-善有真，有假；有端，有曲；有阴，有阳；有是，有非；有偏，有正；有半，有满；有大，有小；有难，有易；皆当深辨。为善而不穷理，则自谓行持，岂知造孽，枉费苦心，无益也。
+扉页、原文目录和跟读页可切换墨水屏模式，偏好保存在本机。屏幕底部的上一屏、下一屏或左右方向键按可视高度翻动，保留少量上下文。无脚本时仍可通读、跟读及下载。
 
-**💡 <a href="./learn/lesson3.html" data-turbolinks="false" data-pjax="false">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
-
-### [谦德之效](./lesson4.html)
-惟谦受福
-
-**💡 <a href="./learn/lesson4.html" data-turbolinks="false" data-pjax="false">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
+每次 Jekyll 构建结束后，`_plugins/ebooks.rb` 读取课程和 `_covers` 下的封面、样式，生成 `_site/books/original.epub` 和 `_site/books/guided.epub`。本地使用 `bundle exec ruby test/ebooks.rb` 比对网页正文、目录与讲解。发布工作流另用 EPUBCheck 校验。使用正常的 Jekyll 构建，安全模式会禁用本地插件。

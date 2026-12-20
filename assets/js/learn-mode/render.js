@@ -24,6 +24,10 @@ export function renderModule() {
   els.moduleIndicator.textContent = `${state.currentModuleIndex + 1}/${state.lessonData.modules.length}`;
 
   renderContent(els.moduleContent, module.content);
+  els.moduleView.querySelectorAll('[data-reading-module]').forEach(group => {
+    group.hidden = group.dataset.readingModule !== module.id;
+    group.open = false;
+  });
 
   const atFirst = state.currentModuleIndex === 0;
   els.btnPrev.disabled = atFirst;

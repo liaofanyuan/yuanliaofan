@@ -1,0 +1,35 @@
+require "nokogiri"
+require "zip"
+
+def document(zip, name)
+  Nokogiri::XML(zip.read(name)) { |cfg| cfg.strict.nonet }.remove_namespaces!
+end
+
+def web(path)
+  Nokogiri::HTML5(File.read("_site/#{path}/index.html"))
+end
+
+source = web("original").css("main p").map(&:text)
+%w[original guided].each do |edition|
+  guided = edition == "guided"
+  Zip::File.open("_site/books/#{edition}.epub") do |zip|
+    first = zip.entries.first
+    abort "封装错误" unless first.name == "mimetype" && first.compression_method == 0
+    toc = document(zip, "nav.xhtml").css("a").map { |a| a["href"] }
+    abort "目录错误" unless toc.uniq.size == (guided ? 42 : 4)
+    opf = document(zip, "book.opf")
+    spine = opf.css("spine itemref").drop(2).map { |r| r["idref"] + ".xhtml" }
+    abort "阅读顺序错误" unless toc == spine
+    text = toc.each_with_index.flat_map do |file, index|
+      doc = document(zip, file)
+      if guided
+        lesson = web(format("reading/%02d", index + 1))
+        notes = lesson.css(".lead, .walk p, .walk blockquote, details p").map(&:text)
+        abort "第 #{index+1} 课内容不符" unless doc.css("body > p, blockquote p").map(&:text) == notes
+      end
+      doc.css("div.source p, div.text p").map(&:text)
+    end
+    abort "原文与网站不符" unless text == source
+    puts "#{edition} · #{toc.size} 项目录，#{text.size} 段原文"
+  end
+end

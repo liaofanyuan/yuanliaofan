@@ -1,0 +1,11 @@
+{% assign first = site.reading | where: 'chapter', page.chapter | sort: 'number' | first %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ first.title | escape }} · 了凡四训</title>
+<meta http-equiv="refresh" content="0; URL={{ first.url | relative_url }}">
+<link rel="canonical" href="{{ first.url | absolute_url }}">
+</head>
+<body><a href="{{ first.url | relative_url }}">开始跟读 · {{ first.title }}</a></body>
+</html>

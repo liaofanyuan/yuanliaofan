@@ -88,6 +88,21 @@
                             <!-- 动态加载内容 -->
                         </article>
 
+                        <aside class="study-links" aria-label="本模块相关精读">
+                            <a data-pjax="false" href="{{ '/reading/' | relative_url }}">精读目录</a>
+                            {% assign chapter = page.lessonId | remove: 'lesson' | plus: 0 %}
+                            {% assign guides = site.reading | where: 'chapter', chapter | sort: 'number' %}
+                            {% for mod in site.data.lessons[page.lessonId].modules %}
+                            <details hidden data-reading-module="{{ mod.id }}">
+                                <summary>延伸精读 · 阅读完整原文与解读</summary>
+                                {% for guide in guides %}
+                                {% if guide.modules contains mod.id %}
+                                <a href="{{ guide.url | relative_url }}" target="_blank" rel="noopener" data-pjax="false">{{ guide.number }}　{{ guide.title | escape }} ↗</a>
+                                {% endif %}
+                                {% endfor %}
+                            </details>
+                            {% endfor %}
+                        </aside>
                         <footer class="module-actions">
                             <button class="btn btn-outline" id="btn-prev" type="button">
                                 ← 回到上一模块

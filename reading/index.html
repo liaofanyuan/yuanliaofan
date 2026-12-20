@@ -1,0 +1,20 @@
+---
+layout: reading
+title: 跟着读
+description: 从第一课开始，循着袁了凡写给儿子的一封家书读完四篇。
+---
+{% assign lessons = site.reading | sort: 'number' %}
+<h1>跟着读</h1>
+<p>从一个孩子该学医还是读书说起。每课先读一段原文，再一起找出话里的转折，看看它怎样回答眼前的问题。</p>
+<a class="start" id="start" href="{{ lessons.first.url | relative_url }}">从第一课开始　→</a>
+{% for chapter in site.data.chapters %}
+  {% assign number = forloop.index %}
+  {% assign group = lessons | where: 'chapter', number %}
+  <section class="chapter" id="chapter-{{ number }}">
+    <h2>{{ chapter.title }}</h2>
+    <p>{{ chapter.lead }}</p>
+    {% for guide in group %}
+      <a class="lesson-row" data-number="{{ guide.number }}" href="{{ guide.url | relative_url }}"><small>{{ guide.number | prepend: '0' | slice: -2, 2 }}</small>{{ guide.title | escape }}</a>
+    {% endfor %}
+  </section>
+{% endfor %}

@@ -1,0 +1,11 @@
+---
+title: 了凡四训
+layout: post
+description: 袁了凡《了凡四训》原文。立命之学、改过之法、积善之方、谦德之效。
+---
+{% for item in site.data.chapters %}
+<section id="chapter-{{ forloop.index }}">
+<h2>{{ item.title }}</h2>
+{% include reading-chapter.html number=forloop.index %}
+</section>
+{% endfor %}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>{% include page-head.html %}</head>
+<body class="guided" id="top">
+<header>
+  <a href="{{ '/' | relative_url }}">了凡四训</a>
+  {% include ink-switch.html %}
+  {% if page.number %}<a href="{{ '/reading/' | relative_url }}#chapter-{{ page.chapter }}">课程目录</a>
+  {% else %}<a href="{{ '/original/' | relative_url }}">读原文</a>{% endif %}
+</header>
+<main>
+{% if page.number %}
+  {% assign guides = site.reading | sort: 'number' %}
+  {% assign idx = page.chapter | minus: 1 %}
+  {% assign chapter = site.data.chapters[idx] %}
+  {% assign prev = page.number | minus: 2 %}
+  <article data-lesson="{{ page.number }}">
+    <small>{{ chapter.title }}　 /　 第 {{ page.number }} 课</small>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="lead">{{ page.question | escape }}</p>
+    <section class="passage" id="source" aria-label="本课原文">
+      {% for para in page.passages %}<p>{{ para | escape }}</p>{% endfor %}
+    </section>
+    <section class="walk">
+      <h2>我们一起读</h2>
+      <p>{{ page.words | escape }}</p>
+      <p>{{ page.craft | escape }}</p>
+      <blockquote>{{ page.focus | escape }}</blockquote>
+      <p>{{ page.response | escape }}</p>
+    </section>
+    <details>
+      <summary>再想一步</summary>
+      <p>{{ page.meaning | escape }}</p>
+      <p>{{ page.reason | escape }}</p>
+    </details>
+    <a class="context" href="{{ '/original/' | relative_url }}#passage-{{ page.number }}">回到原文，连着上下文读 ↗</a>
+  </article>
+  <nav class="turn">
+    {% if prev >= 0 %}<a href="{{ guides[prev].url | relative_url }}">← 上一课</a>{% endif %}
+    {% if page.number < guides.size %}
+      <a href="{{ guides[page.number].url | relative_url }}"><small>下一课 →</small>{{ guides[page.number].title | escape }}</a>
+    {% else %}
+      <a href="{{ '/reading/' | relative_url }}">读完全书，回到目录 →</a>
+    {% endif %}
+  </nav>
+{% else %}
+  {{ content }}
+{% endif %}
+</main>
+<script src="{{ '/assets/js/reading.js' | relative_url }}" defer></script>
+{% include ink-pages.html %}
+</body>
+</html>
