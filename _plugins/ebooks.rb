@@ -36,8 +36,13 @@ class LiaofanBook
     %(<li><a href="#{id}.xhtml">#{escape(title)}</a></li>)
   end
 
+  def lesson_title(entry)
+    "第 #{entry.fetch('number')} 课　#{entry.fetch('title')}"
+  end
+
   def lesson(entry, chapter)
-    title = "第 #{entry.fetch('number')} 课　#{entry.fetch('title')}"
+    number = entry.fetch("number")
+    title = lesson_title(entry)
     body = <<~HTML
       <div class="part">#{escape(chapter)}</div>
       <h1>#{escape(title)}</h1>
@@ -47,10 +52,25 @@ class LiaofanBook
       #{paragraphs(entry.fetch_values("words", "craft"))}
       <blockquote><p>#{escape(entry.fetch("focus"))}</p></blockquote>
       <p>#{escape(entry.fetch("response"))}</p>
-      <h2>再想一步</h2>
+      <h2 id="reflection">再想一步</h2>
       #{paragraphs(entry.fetch_values("meaning", "reason"))}
+      <div><a href="answers.xhtml#answer-#{number}">查看参考答案</a></div>
     HTML
-    add_page("lesson#{entry.fetch('number')}", title, body)
+    add_page("lesson#{number}", title, body)
+  end
+
+  def answers
+    sections = @lessons.map do |entry|
+      number = entry.fetch("number")
+      <<~HTML
+        <section id="answer-#{number}">
+          <h2>#{escape(lesson_title(entry))}</h2>
+          <p>#{escape(entry.fetch("answer"))}</p>
+          <a href="lesson#{number}.xhtml#reflection">返回第 #{number} 课「再想一步」</a>
+        </section>
+      HTML
+    end
+    add_page("answers", "参考答案", "<h1>参考答案</h1>#{sections.join}")
   end
 
   def contents
@@ -65,6 +85,7 @@ class LiaofanBook
         add_page("part#{index + 1}", title, %(<h1>#{escape(title)}</h1><div class="text">#{paragraphs(lines)}</div>))
       end
     end
+    links << answers if @guided
     xhtml("目录", %(<nav epub:type="toc"><h1>目录</h1><ol>#{links.join}</ol></nav>))
   end
 
