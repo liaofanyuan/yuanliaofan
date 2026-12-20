@@ -1,33 +1,14 @@
----
-layout: home
-title: 了凡四训
-permalink: /
----
+# 了凡四训
 
-## 全书精读
+首页提供「读原文」与「跟着读」两个入口。`/original/` 连排四篇，`/lesson1.html` 至 `/lesson4.html` 保留单篇原文。正文页仅呈现篇名与正文，使用浏览器返回。旧的学习地址转到各篇第一课。
 
-<a href="{{ '/reading/' | relative_url }}" data-pjax="false" target="_self" data-turbolinks="false">四篇 · 四十二课　进入精读目录 →</a>
+`_reading/01.md` 至 `42.md` 按顺序存放原文和讲解。原文只取自 passages，focus 必须逐字出现在本课中。question 引入这一课，words 和 craft 帮助读者理解原句与行文，response 回答开头的问题，meaning 和 reason 用于延伸思考。请保留课号和已有链接。
 
-从一个问题走进原文。可以按篇读，也可以先读<a href="{{ '/reading/26/' | relative_url }}" data-pjax="false" target="_self" data-turbolinks="false">「子贡辞金，子路受牛」</a>。
+用 Ruby 3.3 和 Bundler 运行以下命令。
 
-## 阅读模式
-
-### [立命之学](./lesson1.html)
-命由我作，福自己求
-
-**💡 <a href="./learn/lesson1.html" data-turbolinks="false" data-pjax="false" target="_self">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
-
-### [改过之法](./lesson2.html)
-古之圣贤，与我同为丈夫，彼何以百世可师？我何以一身瓦裂？
-
-**💡 <a href="./learn/lesson2.html" data-turbolinks="false" data-pjax="false" target="_self">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
-
-### [积善之方](./lesson3.html)
-善有真，有假；有端，有曲；有阴，有阳；有是，有非；有偏，有正；有半，有满；有大，有小；有难，有易；皆当深辨。为善而不穷理，则自谓行持，岂知造孽，枉费苦心，无益也。
-
-**💡 <a href="./learn/lesson3.html" data-turbolinks="false" data-pjax="false" target="_self">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
-
-### [谦德之效](./lesson4.html)
-惟谦受福
-
-**💡 <a href="./learn/lesson4.html" data-turbolinks="false" data-pjax="false" target="_self">体验自主学习模式</a>** - 模块化阅读 + 思维引导 + 学习测试
+```sh
+bundle install
+bundle exec jekyll build
+bundle exec ruby test/reading.rb
+bundle exec jekyll serve
+```

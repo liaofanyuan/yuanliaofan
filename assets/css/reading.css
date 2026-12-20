@@ -1,91 +1,74 @@
-/* 原文与自主学习沿用所在页面的字号和主题。 */
-.study-entry, .study-aside, .study-links {
-  margin: 1em 0 1.5em;
-  font-size: .94em;
-  line-height: 1.9;
-}
-.study-passage, .reader section { scroll-margin-top: 4rem; }
-.study-aside, .study-links {
-  border-inline-start: 3px solid #b48752;
-  padding: .5em 1em;
-  background: rgba(173, 133, 77, .08);
-}
-.study-aside summary, .study-links summary { cursor: pointer; font-weight: 600; }
-.study-aside[open] summary { margin-bottom: .7em; }
-.study-links [hidden] { display: none; }
-.study-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-.study-links details a { display: block; padding: .25em 0; }
-.study-links > a { float: right; margin-left: 1em; }
-.study-links { display: flow-root; }
-.study-passage:target { border-top: 2px solid #b48752; padding-top: 1em; }
-
-/* 精读目录和独立课页 */
-.reader {
-  --paper: #fcfaf4;
-  --ink: #253d38;
-  --quiet: #5a6860;
-  --rule: #d5d7ca;
-  --accent: #904328;
-  --wash: #f4eddf;
+:root {
+  color-scheme: light dark;
+  --paper: #fbf9f3;
+  --ink: #213932;
+  --muted: #596760;
+  --rule: #d6d7cb;
+  --seal: #94472e;
+  --tint: #f1eee3;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   color: var(--ink);
   background: var(--paper);
-  font: 1.14rem/1.95 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  margin: auto;
-  max-width: 42rem;
-  padding: 0 clamp(1.15rem, 5vw, 3rem) 4rem;
-  overflow-wrap: anywhere;
 }
-.reader a { color: inherit; text-decoration: none; }
-.reader a:hover, .reader summary:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-.reader :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.reader .mast, .reader .section-title, .reader .turn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
+@media (prefers-color-scheme:dark) {
+  :root { --paper:#1b211f; --ink:#ece9e0; --muted:#bec7c1; --rule:#49534b; --seal:#eda989; --tint:#28312d; }
 }
-.reader .mast, .reader .kicker, .reader small, .reader .section-title a, .reader .return, .reader .section-title span, .reader .prompt b {
-  font: 500 .93rem/1.8 system-ui, sans-serif;
-  color: var(--quiet);
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:45rem; padding:0 1.4rem 5rem; font-size:clamp(1.11rem, 1.8vw, 1.25rem); line-height:1.96; }
+a { color:inherit; text-decoration:none; }
+a:hover, summary:hover { color:var(--seal); text-decoration:underline; text-underline-offset:.26em; }
+:focus-visible { outline:2px solid var(--seal); outline-offset:4px; }
+h1,h2 { line-height:1.45; font-weight:600; text-wrap:balance; }
+h1 { font-size:clamp(1.8rem,4vw,2.35rem); margin:.3em 0 .55em; }
+h2 { font-size:1.42rem; margin:1.9em 0 .5em; }
+p { margin:.7em 0; }
+small, .context, .guided header, .start { font:500 .94rem/1.8 system-ui,sans-serif; }
+small, .context { color:var(--seal); }
+section, p { scroll-margin-top:2.5rem; }
+
+/* 扉页 */
+.cover { min-height:100svh; display:grid; place-items:center; padding-block:2rem; }
+.cover main { width:min(100%,23rem); text-align:center; }
+.cover h1 { font-size:clamp(2.7rem,10vw,4rem); letter-spacing:.17em; padding-left:.17em; margin:0; }
+.author { color:var(--muted); font-size:1rem; margin:1.1rem 0 4rem; }
+.cover nav { display:grid; grid-template-columns:1fr 1fr; padding:1rem 0; border-block:1px solid var(--rule); }
+.cover nav a { padding:.3em; font-size:1.3rem; letter-spacing:.1em; }
+.cover nav a+a { border-left:1px solid var(--rule); }
+.cover small { display:block; letter-spacing:.04em; font-size:.84rem; }
+
+/* 原文只排篇题与段落 */
+.original { max-width:43rem; padding-top:clamp(2rem,6vw,5rem); }
+.original h1,.original h2 { text-align:center; letter-spacing:.15em; padding-left:.15em; }
+.original h1 { margin:0 0 1.4em; }
+.original h2 { margin:0 0 1.25em; font-size:1.55rem; }
+.original section + section { margin-top:4em; }
+.original p { text-indent:2em; margin:.32em 0; text-align:justify; }
+@media print {
+  :root { --paper:white; --ink:black; }
+  .original { padding:0; max-width:none; }
+  .original section + section { break-before:page; margin:0; }
+  .original h2 { break-after:avoid; }
 }
-.reader .mast { padding: 1.35rem 0; border-bottom: 1px solid var(--rule); }
-.reader .mast span {
-  display: inline-block;
-  padding: 0 .36rem;
-  background: var(--accent);
-  color: var(--paper);
-  border-radius: 3px;
-  margin-right: .45rem;
-  font-family: serif;
-}
-.reader .kicker { margin-top: 2rem; letter-spacing: .1em; color: var(--accent); }
-.reader h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.45; margin: .4em 0; }
-.reader h2 { font-size: 1.36rem; margin: 0; }
-.reader p { margin: .65em 0 1em; }
-.reader .prompt { padding: .95em 1.1em; background: var(--wash); margin: 1.35em 0; border-left: 3px solid var(--accent); }
-.reader .prompt b, .reader .turn small { display: block; color: var(--accent); }
-.reader .notes, .reader .chapter { margin: 2em 0 1em; }
-.reader .notes h2, .reader .chapter h2 { margin-bottom: .45em; }
-.reader details, .reader .lesson-row { border-top: 1px solid var(--rule); }
-.reader details:last-child, .reader .lesson-row:last-child { border-bottom: 1px solid var(--rule); }
-.reader summary { cursor: pointer; padding: .66em 0; color: var(--accent); font-weight: 600; }
-.reader details p { margin-top: 0; }
-.reader .turn { align-items: flex-start; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--rule); line-height: 1.6; }
-.reader .turn a { max-width: 46%; }
-.reader .turn a:last-child { text-align: right; margin-left: auto; }
-.reader .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: .5em; }
-.reader .chapters a { background: var(--wash); color: var(--accent); padding: .4em; text-align: center; }
-.reader .lesson-row { display: grid; grid-template-columns: 2.5em 1fr; align-items: baseline; padding: .62em 0; }
-.reader .lesson-row small { color: var(--accent); font-variant-numeric: tabular-nums; }
-@media (prefers-color-scheme: dark) {
-  .reader {
-    --paper: #19201e;
-    --ink: #efeadd;
-    --rule: #444e49;
-    --quiet: #bdc5bc;
-    --accent: #efb687;
-    --wash: #302f27;
-  }
-}
-.reader .compare { margin-top: 1.6rem; font-size: .96em; }
-.reader .compare small { color: var(--accent); }
+
+/* 跟读 */
+.guided header, .turn { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+.guided header { padding:1.2rem 0; margin-bottom:2rem; border-bottom:1px solid var(--rule); }
+.guided header a:first-child { font:600 1.16rem/1.5 "Songti SC", serif; letter-spacing:.12em; }
+.start { display:inline-block; margin:.55rem 0 0; padding:.55rem 1rem; background:var(--ink); color:var(--paper); border-radius:3px; }
+.start:hover { background:var(--seal); color:var(--paper); text-decoration:none; }
+.chapter p,.lead { color:var(--muted); }
+.chapter p { font-size:.95em; }
+.lesson-row { display:grid; grid-template-columns:2.3em 1fr; align-items:baseline; border-top:1px solid var(--rule); padding:.68em 0; line-height:1.6; }
+.lesson-row small { font-variant-numeric:tabular-nums; }
+.passage { margin:1.5em 0; padding:1em 1.2em; background:var(--tint); }
+.passage p:first-child { margin-top:0; }
+.passage p:last-child { margin-bottom:0; }
+.walk blockquote { margin:1.3em 0 .7em; padding-left:1em; border-left:2px solid var(--seal); color:var(--seal); font-size:1.1em; }
+details { margin-top:1.6em; border-block:1px solid var(--rule); }
+summary { cursor:pointer; padding:.75em 0; font-weight:600; }
+details p:first-of-type { margin-top:0; }
+.context { display:inline-block; margin:1em 0; }
+.turn { margin-top:1.5em; border-top:1px solid var(--rule); padding-top:1em; align-items:center; font-size:.95em; line-height:1.6; }
+.turn a:first-child { flex-shrink:0; }
+.turn a:last-child { margin-left:auto; text-align:right; flex-shrink:1; }
+.turn small { display:block; }

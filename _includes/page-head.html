@@ -1,0 +1,6 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}{% unless page.title == site.title %} · {{ site.title }}{% endunless %}</title>
+<meta name="description" content="{{ page.question | default: page.description | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">

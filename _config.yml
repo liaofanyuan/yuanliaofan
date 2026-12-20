@@ -1,98 +1,34 @@
-# 网站配置
 title: 了凡四训
-longtitle: 了凡四训
 author: 袁了凡
-description: >
-  了凡四训
-
+description: 读《了凡四训》四篇原文，或跟随四十二课逐段精读。
 baseurl: ""
-url: "https://yuanliaofan.com"  
+url: "https://yuanliaofan.com"
 repository: liaofanyuan/yuanliaofan
 
-# 使用 jekyll-gitbook 主题
-remote_theme: sighingnow/jekyll-gitbook
-
-# 目录配置
-toc:
-  enabled: true
-  h_min: 1
-  h_max: 3
-
-# favicon 配置
-favicon_path: /assets/gitbook/images/favicon.ico
-
-# Markdown 引擎配置
-markdown: kramdown
-kramdown:
-  auto_ids: true
-  input: GFM
-  math_engine: mathjax
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  toc_levels: 1..6
-  syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    guess_lang: true
-
-syntax_highlighter_style: colorful
-
-markdown_ext: markdown,mkdown,mkdn,mkd,md
-
-# 永久链接格式
-permalink: /:categories/:year-:month-:day-:title:output_ext
-
-# 插件
-plugins:
-  - jekyll-feed
-  - jekyll-readme-index
-  - jemoji
-
-# 排除文件
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
   - vendor
-  - .git/
-  - .gitignore
-  - .DS_Store
-  - _drafts
-  - docs/
-  - demo/
-  - test/
+  - docs
+  - test
+  - demo
+  - README.md
+  - DEPLOYMENT.md
+  - ANNOTATION_USAGE.md
+  - assets/gitbook
+  - assets/css/annotations.css
+  - assets/css/learn-mode.css
+  - assets/js/annotations.js
+  - assets/js/learn-mode
 
-# 集合配置（用于组织页面）
 collections:
   reading:
     output: true
     permalink: /reading/:name/
-  pages:
-    output: true
-    permalink: /:collection/:path/
-
-# 页面宽度
-page_width: 800px
-
-# 禁用社交分享按钮
-gitbook:
-  sharing:
-    facebook: false
-    twitter: false
-    google: false
-    weibo: false
-    instapaper: false
-    vk: false
-    all: false
-
-# 构建设置
-destination: ./_site
-incremental: false
-regenerate: true
-
 defaults:
   - scope:
       type: reading
       path: ""
     values:
       layout: reading
-
-ordered_collections: [posts]
