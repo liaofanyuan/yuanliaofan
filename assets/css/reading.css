@@ -134,3 +134,64 @@ details p:first-of-type { margin-top:0; }
   .original section, .original p { scroll-margin-top: calc(3.5rem + env(safe-area-inset-top)); }
 }
 @media print { .book-nav { display: none; } }
+
+/* 阅读器与离线版本 */
+.cover-tools { display:flex; justify-content:center; gap:2rem; margin-top:1.5rem; }
+.cover-tools a,.ink-switch { font: .9rem/1.5 system-ui,sans-serif; color:var(--muted); padding:.7rem 0; }
+.ink-switch { border:0; background:transparent; cursor:pointer; }
+.ink-switch:hover,.downloads p a { text-decoration:underline; text-underline-offset:.25em; }
+.downloads .start { margin:0; }
+.ink-switch[hidden], #ink-pages[hidden] { display:none; }
+#ink-pages { display:none; }
+@media screen {
+  html.ink {
+    color-scheme: light;
+    --paper:#fff;
+    --ink:#000;
+    --muted:#000;
+    --seal:#000;
+    --rule:#000;
+    --tint:#fff;
+    background:#fff;
+    color:#000;
+  }
+  .ink *, .ink { transition:none; animation:none; scroll-behavior:auto; box-shadow:none; text-shadow:none; }
+  .ink .cover { min-height:95vh; }
+  .ink .guided:not(.downloads), .ink .original { padding-bottom:6rem; }
+  .ink .passage { border-top:1px solid; border-bottom:1px solid; padding:.5em 0; }
+  .ink .book-nav {
+    left: 33.333%;
+    width: 33.333%;
+    top: auto;
+    bottom: 0;
+    bottom: env(safe-area-inset-bottom);
+  }
+  .ink .book-nav nav {
+    top:auto; bottom:100%; left:50%; transform:translateX(-50%);
+    box-shadow:none; max-height:calc(100vh - 6rem); border:1px solid;
+  }
+  .ink .book-nav summary { width:100%; justify-content:center; min-height:48px; border-radius:0; }
+  .ink .original #ink-pages .ink-switch { visibility:hidden; }
+  .ink .book-nav:not([open]) { transform:none; }
+  .ink .book-nav summary { background:#fff; color:#000; }
+  .ink .book-nav .part[aria-current] { text-decoration:underline; }
+  .ink .start { border:1px solid; background:#fff; color:#000; }
+  .ink #ink-pages:not([hidden]) {
+    display:flex;
+    justify-content:space-between;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:1;
+    border-top:1px solid;
+    background:#fff;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  #ink-pages button { flex:1; min-height:48px; border:0; color:#000; background:#fff; font:1rem serif; padding:.5em 0; cursor:pointer; }
+  #ink-pages button:disabled { visibility:hidden; }
+  #ink-pages button:active { background:black; color:white; }
+  #ink-pages .ink-switch { font-size:.87rem; }
+  .ink .guided:not(.downloads) header .ink-switch { display:none; }
+}
+@media print { .ink-switch,.cover-tools,#ink-pages { display:none; } }

@@ -13,6 +13,7 @@
       <span role="status"></span>
     </div>
     {% endunless %}
+    {% include ink-switch.html %}
     <div class="book-exits">
       <a href="#top">{% if page.chapter %}篇首{% else %}卷首{% endif %} ↑</a>
       <a href="{{ '/' | relative_url }}">首页</a>

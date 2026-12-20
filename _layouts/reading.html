@@ -4,6 +4,7 @@
 <body class="guided" id="top">
 <header>
   <a href="{{ '/' | relative_url }}">了凡四训</a>
+  {% include ink-switch.html %}
   {% if page.number %}<a href="{{ '/reading/' | relative_url }}#chapter-{{ page.chapter }}">课程目录</a>
   {% else %}<a href="{{ '/original/' | relative_url }}">读原文</a>{% endif %}
 </header>
@@ -47,5 +48,6 @@
 {% endif %}
 </main>
 <script src="{{ '/assets/js/reading.js' | relative_url }}" defer></script>
+{% include ink-pages.html %}
 </body>
 </html>

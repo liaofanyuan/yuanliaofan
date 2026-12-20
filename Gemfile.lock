@@ -193,6 +193,7 @@ DEPENDENCIES
   jekyll-readme-index
   jekyll-remote-theme
   jemoji
+  rubyzip (~> 2.3)
   webrick (~> 1.8)
 
 BUNDLED WITH

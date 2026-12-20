@@ -5,6 +5,7 @@
   const links = menu.querySelectorAll('.part');
   const bookmark = menu.querySelector('.bookmark');
   const key = 'liaofan.original.bookmark';
+  const isInk = () => document.documentElement.classList.contains('ink');
   const narrow = matchMedia('(max-width: 54rem)');
 
   function currentChapter() {
@@ -39,7 +40,7 @@
     bookmark.hidden = false;
     const paragraphs = Array.from(document.querySelectorAll('main p'));
     bookmark.querySelector('button').addEventListener('click', () => {
-      const top = narrow.matches ? 56 : 0;
+      const top = narrow.matches && !isInk() ? 56 : 0;
       const here = paragraphs.find(p => p.getBoundingClientRect().bottom > top + 20);
       if (!here) return;
       const status = bookmark.querySelector('[role=status]');
@@ -72,7 +73,7 @@
       return;
     }
     if (menu.open) menu.open = false;
-    else if (narrow.matches && scrollY > 32 && window.getSelection().isCollapsed) {
+    else if (!isInk() && narrow.matches && scrollY > 32 && window.getSelection().isCollapsed) {
       menu.classList.toggle('tucked');
     }
   });
@@ -80,6 +81,7 @@
   let last = scrollY;
   window.addEventListener('scroll', () => {
     if (menu.open) currentChapter();
+    if (isInk()) return;
     const delta = scrollY - last;
     if (Math.abs(delta) < 10 && scrollY > 0) return;
     last = scrollY;
