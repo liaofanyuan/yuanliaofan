@@ -7,12 +7,15 @@ end
 
 def original(path)
   body = page(path).at_css("body")
-  extras = body.css("*").map(&:name).uniq - %w[main section h1 h2 p]
+  extras = body.at_css("main").css("*").map(&:name).uniq - %w[main section h1 h2 p]
   abort "#{path} 出现非原文元素 #{extras}" unless extras.empty?
   body
 end
 
 book = original("original/index.html")
+abort "章节目录不符" unless book.css(".book-nav .part").map { |a| a["href"] } == (1..4).map { |i| "#chapter-#{i}" }
+ids = book.css("main p").map { |p| p["id"] }
+abort "书签段落缺少唯一标识" unless ids.uniq.size == 170 && !ids.include?(nil)
 abort "篇名缺失" unless book.css("h2").map(&:text) == %w[立命之学 改过之法 积善之方 谦德之效]
 [49, 16, 80, 25].each_with_index do |count, i|
   chapter = original("lesson#{i+1}.html")

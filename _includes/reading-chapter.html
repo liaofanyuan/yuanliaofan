@@ -1,6 +1,6 @@
 {% assign chapter_number = include.number | default: page.chapter %}
 {% assign guides = site.reading | where: 'chapter', chapter_number | sort: 'number' %}
 {% for guide in guides %}
-{% for para in guide.passages %}<p{% if forloop.first %} id="passage-{{ guide.number }}"{% endif %}>{{ para | escape }}</p>
+{% for para in guide.passages %}<p id="passage-{{ guide.number }}{% unless forloop.first %}-{{ forloop.index }}{% endunless %}">{{ para | escape }}</p>
 {% endfor %}
 {% endfor %}
