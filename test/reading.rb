@@ -33,7 +33,13 @@ lines = links.each_with_index.flat_map do |url, i|
   abort url unless doc.at_css(".context")["href"] == "/original/#passage-#{i+1}"
   abort url unless book.at_css("#passage-#{i+1}").text == text.first
   abort url unless text.join.include?(doc.at_css("blockquote").text)
-  abort url unless doc.css(".walk p, details p").size == 5
+  abort url unless doc.css(".walk p").size == 3
+  reflection = doc.at_css("article > .reflection")
+  abort url unless reflection&.at_css("h2")&.text == "再想一步"
+  abort url unless doc.css(".reflection > p").size == 2
+  answer = reflection.at_css("details")
+  abort url unless answer && !answer.key?("open") && answer.at_css("summary")&.text == "参考答案"
+  abort url if answer.at_css("p")&.text.to_s.strip.empty?
   abort url unless doc.css(".turn a").last["href"] == (links[i+1] || "/reading/")
   text
 end

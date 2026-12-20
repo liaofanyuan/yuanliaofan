@@ -24,7 +24,7 @@ source = web("original").css("main p").map(&:text)
       doc = document(zip, file)
       if guided
         lesson = web(format("reading/%02d", index + 1))
-        notes = lesson.css(".lead, .walk p, .walk blockquote, details p").map(&:text)
+        notes = lesson.css(".lead, .walk p, .walk blockquote, .reflection > p").map(&:text)
         abort "第 #{index+1} 课内容不符" unless doc.css("body > p, blockquote p").map(&:text) == notes
       end
       doc.css("div.source p, div.text p").map(&:text)

@@ -28,11 +28,15 @@
       <blockquote>{{ page.focus | escape }}</blockquote>
       <p>{{ page.response | escape }}</p>
     </section>
-    <details>
-      <summary>再想一步</summary>
+    <section class="reflection">
+      <h2>再想一步</h2>
       <p>{{ page.meaning | escape }}</p>
       <p>{{ page.reason | escape }}</p>
-    </details>
+      <details>
+        <summary>参考答案</summary>
+        <p>{{ page.answer | escape }}</p>
+      </details>
+    </section>
     <a class="context" href="{{ '/original/' | relative_url }}#passage-{{ page.number }}">回到原文，连着上下文读 ↗</a>
   </article>
   <nav class="turn">
