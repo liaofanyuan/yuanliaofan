@@ -1,10 +1,8 @@
 <!DOCTYPE HTML>
-<html lang="en" >
+<html lang="zh-CN" >
     <head>
 
         {%- include head.html -%}
-
-        <link rel="stylesheet" href="{{ '/assets/css/annotations.css' | relative_url }}">
 
         {% if page.previous %}
             <link rel="prev" href="{{site.baseurl}}{{page.previous.url}}" />
@@ -61,8 +59,6 @@
             });
             </script>
         </div>
-
-        <script src="{{ '/assets/js/annotations.js' | relative_url }}" defer></script>
 
         {%- include footer.html -%}
 

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · 了凡四训精读</title>
+  <meta name="description" content="{{ page.question | default: page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
+</head>
+<body class="reader" id="top">
+  {% assign guides = site.reading | sort: 'number' %}
+  <header class="mast">
+    <a href="{{ '/' | relative_url }}"><span>訓</span> 了凡四训</a>
+    <a href="{{ '/reading/' | relative_url }}{% if page.number %}#chapter-{{ page.chapter }}{% endif %}">精读目录</a>
+  </header>
+  <main>
+  {% if page.number %}
+    {% assign key = 'lesson' | append: page.chapter %}
+    {% assign chapter = site.data.lessons[key] %}
+    <div class="kicker">{{ chapter.title }}　 /　 第 {{ page.number }} 课</div>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="prompt"><b>先想一想</b>{{ page.question | escape }}</div>
+    <section id="source">
+      <div class="section-title"><h2>原文</h2><a href="{{ chapter.originalPath | relative_url }}#passage-{{ page.number }}">在全篇中读 ↗</a></div>
+      {% for para in page.passages %}<p>{{ para | escape }}</p>{% endfor %}
+    </section>
+    <section class="notes">
+      <h2>精读</h2>
+      <details open><summary>读懂词句</summary><p>{{ page.words | escape }}</p></details>
+      <details><summary>理解深意</summary><p>{{ page.meaning | escape }}</p></details>
+      <details><summary>辨析与思考</summary><p>{{ page.reason | escape }}</p></details>
+      <details><summary>顺着文章读</summary><p>{{ page.craft | escape }}</p></details>
+    </section>
+    <a class="return" href="#source">回看原文 ↑</a>
+    {% if page.related %}
+      {% assign other = site.reading | where: 'number', page.related | first %}
+      <p class="compare"><a href="{{ other.url | relative_url }}"><small>对读 · 第 {{ other.number }} 课　</small>{{ other.title | escape }} ↗</a></p>
+    {% endif %}
+    {% assign prev = page.number | minus: 2 %}
+    <nav class="turn">
+      {% if prev >= 0 %}<a href="{{ guides[prev].url | relative_url }}"><small>← 上一课</small>{{ guides[prev].title | escape }}</a>{% endif %}
+      {% if page.number < guides.size %}<a href="{{ guides[page.number].url | relative_url }}"><small>下一课 →</small>{{ guides[page.number].title | escape }}</a>
+      {% else %}<a href="{{ '/reading/' | relative_url }}"><small>全书读毕</small>回到精读目录 →</a>{% endif %}
+    </nav>
+  {% else %}
+    {{ content }}
+  {% endif %}
+  </main>
+</body>
+</html>

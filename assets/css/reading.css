@@ -1,0 +1,91 @@
+/* 原文与自主学习沿用所在页面的字号和主题。 */
+.study-entry, .study-aside, .study-links {
+  margin: 1em 0 1.5em;
+  font-size: .94em;
+  line-height: 1.9;
+}
+.study-passage, .reader section { scroll-margin-top: 4rem; }
+.study-aside, .study-links {
+  border-inline-start: 3px solid #b48752;
+  padding: .5em 1em;
+  background: rgba(173, 133, 77, .08);
+}
+.study-aside summary, .study-links summary { cursor: pointer; font-weight: 600; }
+.study-aside[open] summary { margin-bottom: .7em; }
+.study-links [hidden] { display: none; }
+.study-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.study-links details a { display: block; padding: .25em 0; }
+.study-links > a { float: right; margin-left: 1em; }
+.study-links { display: flow-root; }
+.study-passage:target { border-top: 2px solid #b48752; padding-top: 1em; }
+
+/* 精读目录和独立课页 */
+.reader {
+  --paper: #fcfaf4;
+  --ink: #253d38;
+  --quiet: #5a6860;
+  --rule: #d5d7ca;
+  --accent: #904328;
+  --wash: #f4eddf;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.14rem/1.95 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  margin: auto;
+  max-width: 42rem;
+  padding: 0 clamp(1.15rem, 5vw, 3rem) 4rem;
+  overflow-wrap: anywhere;
+}
+.reader a { color: inherit; text-decoration: none; }
+.reader a:hover, .reader summary:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+.reader :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.reader .mast, .reader .section-title, .reader .turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+.reader .mast, .reader .kicker, .reader small, .reader .section-title a, .reader .return, .reader .section-title span, .reader .prompt b {
+  font: 500 .93rem/1.8 system-ui, sans-serif;
+  color: var(--quiet);
+}
+.reader .mast { padding: 1.35rem 0; border-bottom: 1px solid var(--rule); }
+.reader .mast span {
+  display: inline-block;
+  padding: 0 .36rem;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 3px;
+  margin-right: .45rem;
+  font-family: serif;
+}
+.reader .kicker { margin-top: 2rem; letter-spacing: .1em; color: var(--accent); }
+.reader h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.45; margin: .4em 0; }
+.reader h2 { font-size: 1.36rem; margin: 0; }
+.reader p { margin: .65em 0 1em; }
+.reader .prompt { padding: .95em 1.1em; background: var(--wash); margin: 1.35em 0; border-left: 3px solid var(--accent); }
+.reader .prompt b, .reader .turn small { display: block; color: var(--accent); }
+.reader .notes, .reader .chapter { margin: 2em 0 1em; }
+.reader .notes h2, .reader .chapter h2 { margin-bottom: .45em; }
+.reader details, .reader .lesson-row { border-top: 1px solid var(--rule); }
+.reader details:last-child, .reader .lesson-row:last-child { border-bottom: 1px solid var(--rule); }
+.reader summary { cursor: pointer; padding: .66em 0; color: var(--accent); font-weight: 600; }
+.reader details p { margin-top: 0; }
+.reader .turn { align-items: flex-start; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--rule); line-height: 1.6; }
+.reader .turn a { max-width: 46%; }
+.reader .turn a:last-child { text-align: right; margin-left: auto; }
+.reader .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: .5em; }
+.reader .chapters a { background: var(--wash); color: var(--accent); padding: .4em; text-align: center; }
+.reader .lesson-row { display: grid; grid-template-columns: 2.5em 1fr; align-items: baseline; padding: .62em 0; }
+.reader .lesson-row small { color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) {
+  .reader {
+    --paper: #19201e;
+    --ink: #efeadd;
+    --rule: #444e49;
+    --quiet: #bdc5bc;
+    --accent: #efb687;
+    --wash: #302f27;
+  }
+}
+.reader .compare { margin-top: 1.6rem; font-size: .96em; }
+.reader .compare small { color: var(--accent); }

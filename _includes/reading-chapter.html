@@ -1,0 +1,17 @@
+{% assign guides = site.reading | where: 'chapter', page.chapter | sort: 'number' %}
+<div class="study-entry">
+<a href="{{ '/reading/' | relative_url }}#chapter-{{ page.chapter }}" data-pjax="false" target="_self">本篇精读 · {{ guides.size }} 课 →</a>
+</div>
+{% for guide in guides %}
+<div class="study-passage" id="passage-{{ guide.number }}">
+{% for para in guide.passages %}
+<p>{{ para | escape }}{% if guide.annotation.after == forloop.index %}{% include anno.html id=guide.annotation.id text=guide.annotation.text %}{% endif %}</p>
+{% endfor %}
+<details class="study-aside">
+<summary>精读　{{ guide.title | escape }}</summary>
+<p><strong>先想一想</strong>　{{ guide.question | escape }}</p>
+<p>{{ guide.words | escape }}</p>
+<a href="{{ guide.url | relative_url }}" data-pjax="false" target="_self">展开本课的四个视角 →</a>
+</details>
+</div>
+{% endfor %}

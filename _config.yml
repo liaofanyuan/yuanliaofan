@@ -62,6 +62,9 @@ exclude:
 
 # 集合配置（用于组织页面）
 collections:
+  reading:
+    output: true
+    permalink: /reading/:name/
   pages:
     output: true
     permalink: /:collection/:path/
@@ -84,3 +87,12 @@ gitbook:
 destination: ./_site
 incremental: false
 regenerate: true
+
+defaults:
+  - scope:
+      type: reading
+      path: ""
+    values:
+      layout: reading
+
+ordered_collections: [posts]

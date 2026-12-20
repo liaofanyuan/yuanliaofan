@@ -1,0 +1,26 @@
+---
+layout: reading
+title: 全书精读
+description: 从四十二个问题出发，读懂《了凡四训》的词句、用意、论证与行文。
+---
+{% assign lessons = site.reading | sort: 'number' %}
+<div class="kicker">四篇　 /　 四十二课</div>
+<h1>了凡四训 · 精读</h1>
+<p>从一个问题开始。读过原文，再听听另一种解释。</p>
+<nav class="chapters" aria-label="按篇选课">
+  {% for n in (1..4) %}
+    {% assign key = 'lesson' | append: n %}
+    <a href="#chapter-{{ n }}">{{ site.data.lessons[key].title }}</a>
+  {% endfor %}
+</nav>
+{% for n in (1..4) %}
+  {% assign key = 'lesson' | append: n %}
+  {% assign group = lessons | where: 'chapter', n %}
+  <section class="chapter" id="chapter-{{ n }}">
+    <div class="section-title"><h2>{{ site.data.lessons[key].title }}</h2><span>{{ group.size }} 课</span></div>
+    {% for guide in group %}
+      <a class="lesson-row" href="{{ guide.url | relative_url }}"><small>{{ guide.number | prepend: '0' | slice: -2, 2 }}</small>{{ guide.title | escape }}</a>
+    {% endfor %}
+  </section>
+{% endfor %}
+<a class="return" href="#top">回到顶部 ↑</a>
