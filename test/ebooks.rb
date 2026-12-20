@@ -13,6 +13,13 @@ source = web("original").css("main p").map(&:text)
 %w[original guided].each do |edition|
   guided = edition == "guided"
   Zip::File.open("_site/books/#{edition}.epub") do |zip|
+    Zip::File.open("books/#{edition}.epub") do |published|
+      # The modification timestamp in book.opf changes on every build.
+      zip.entries.each do |entry|
+        next if entry.name == "book.opf"
+        abort "请更新 books/#{edition}.epub（#{entry.name}）" unless published.read(entry.name) == zip.read(entry.name)
+      end
+    end
     first = zip.entries.first
     abort "封装错误" unless first.name == "mimetype" && first.compression_method == 0
     toc = document(zip, "nav.xhtml").css("a").map { |a| a["href"] }

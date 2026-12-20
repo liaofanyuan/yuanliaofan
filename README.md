@@ -18,3 +18,5 @@ bundle exec jekyll serve
 扉页、原文目录和跟读页可切换墨水屏模式，偏好保存在本机。屏幕底部的上一屏、下一屏或左右方向键按可视高度翻动，保留少量上下文。无脚本时仍可通读、跟读及下载。
 
 每次 Jekyll 构建结束后，`_plugins/ebooks.rb` 读取课程和 `_covers` 下的封面、样式，生成 `_site/books/original.epub` 和 `_site/books/guided.epub`。本地使用 `bundle exec ruby test/ebooks.rb` 比对网页正文、目录与讲解。发布工作流另用 EPUBCheck 校验。使用正常的 Jekyll 构建，安全模式会禁用本地插件。
+
+GitHub Pages 从 main 分支直接构建时依赖 `books/` 里的两份 EPUB。修改课程、答案、封面或电子书生成逻辑后，请在构建后运行 `cp _site/books/*.epub books/`，再运行电子书测试并一起提交。精读版书末的参考答案取自每课的 `answer` 字段。
